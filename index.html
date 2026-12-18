@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <!-- iPadのセーフエリア（ノッチ・ホームバー）対応とズーム防止 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- アプリ基本情報・防災オフライン利用向け設定 -->
+    <title>だれでも簡単！LED灯工作ラボ｜防災×電子工作</title>
+    <meta name="description" content="iPadで楽しく学べる防災×電子工作シミュレーター。ハンダ付け不要のLEDライトや救助ブザーの配線を体験できます。">
+    <meta name="theme-color" content="#1e293b">
+
+    <!-- iPad / iOS ホーム画面追加時のWebアプリ化設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="LED工作ラボ">
+
+    <!-- ファビコン・iPadホーム画面用アイコン（あとで画像を差し替え） -->
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icon-180.png">
+    <!-- マニフェスト（PWA設定） -->
+    <link rel="manifest" href="manifest.json">
+    <!-- スタイルシート -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- 上部ヘッダー（ステージ切り替え） -->
+    <header class="app-header">
+        <div class="brand">
+            <span class="badge">防災 × 電子工作</span>
+            <h1>だれでも簡単！LED灯工作ラボ</h1>
+        </div>
+        <nav class="stage-tabs">
+            <button class="tab-btn active" data-stage="1">初級：ボタン電池ライト</button>
+            <button class="tab-btn" data-stage="2">中級：抵抗つきランタン</button>
+            <button class="tab-btn" data-stage="3">上級：スイッチつき防災灯</button>
+            <button class="tab-btn" data-stage="4">応用：2灯ツインLED</button>
+            <button class="tab-btn" data-stage="5">防災：救助ブザー</button>
+            <button class="tab-btn" data-stage="lantern">🔦 iPad非常用ライト</button>
+        </nav>
+    </header>
+
+    <!-- メイン2画面エリア（iPad横画面最適化） -->
+    <main class="workspace" id="craftWorkspace">
+        <!-- 左ペイン：図解ガイド・作り方 -->
+        <section class="guide-panel">
+            <div class="step-tag" id="stageSubtitle">STAGE 1 / ハンダ付け不要</div>
+            <h2 id="stageTitle">ボタン電池で作る5分ミニライト</h2>
+            
+            <div class="parts-box">
+                <h3>📦 用意するもの（100均・部品店で揃う）</h3>
+                <ul id="partsList"></ul>
+            </div>
+
+            <div class="howto-box">
+                <h3>🔧 つなぎ方のコツ</h3>
+                <p id="howtoText"></p>
+            </div>
+
+            <div class="status-card" id="statusCard">
+                <div class="status-icon" id="statusIcon">💡</div>
+                <div class="status-message" id="statusMessage">
+                    右のボードの端子（丸い点）を2つ順番にタップして、線でつないでみよう！
+                </div>
+            </div>
+        </section>
+
+        <!-- 右ペイン：インタラクティブ配線ボード -->
+        <section class="board-panel">
+            <div class="board-toolbar">
+                <span>👆 端子（●）を2つタップして配線</span>
+                <button id="resetWireBtn" class="btn-reset">配線をやり直す</button>
+            </div>
+
+            <!-- SVG回路シミュレーター -->
+            <div class="svg-container">
+                <svg id="circuitSvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+                    <!-- 背景グリッド -->
+                    <defs>
+                        <pattern id="boardGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dce4ec" stroke-width="1"/>
+                        </pattern>
+                        <!-- LED発光グラデーション -->
+                        <radialGradient id="ledGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fff700" stop-opacity="1"/>
+                            <stop offset="45%" stop-color="#ffae00" stop-opacity="0.7"/>
+                            <stop offset="100%" stop-color="#ffae00" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <rect width="600" height="420" fill="url(#boardGrid)" rx="12"/>
+
+                    <!-- 部品レイヤー（JSで描画） -->
+                    <g id="partsLayer"></g>
+
+                    <!-- ユーザーが引いた配線レイヤー -->
+                    <g id="wiresLayer"></g>
+
+                    <!-- タップ可能な端子（ピン）レイヤー -->
+                    <g id="pinsLayer"></g>
+                </svg>
+            </div>
+        </section>
+    </main>
+
+    <!-- 実用モード：iPad画面ランタン（停電時用） -->
+    <section class="lantern-screen" id="lanternScreen" style="display: none;">
+        <div class="lantern-controls">
+            <h2>🔦 iPad 非常用ランタンモード</h2>
+            <p>停電時に画面全体を最大輝度のライトとして使えます</p>
+            <div class="lantern-btns">
+                <button id="modeWhiteBtn" class="l-btn active">白色ライト（明るい）</button>
+                <button id="modeWarmBtn" class="l-btn">暖色ライト（目に優しい）</button>
+                <button id="modeSosBtn" class="l-btn danger">SOS 点滅サイン</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+        <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(err => console.log("SW登録エラー:", err));
+            });
+        }
+    </script>
+</body>
+</html>

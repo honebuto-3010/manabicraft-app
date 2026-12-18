@@ -1,0 +1,30 @@
+{
+  "name": "だれでも簡単！LED灯工作ラボ｜防災×電子工作",
+  "short_name": "LED工作ラボ",
+  "description": "iPadで楽しく学べる防災×電子工作シミュレーター。停電時に使える非常用ランタン機能付き。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
