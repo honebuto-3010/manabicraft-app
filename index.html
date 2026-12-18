@@ -58,8 +58,22 @@
                 <p id="howtoText"></p>
             </div>
 
-             <!-- ▼ ここに追加：仕組み解説を開くボタン -->
+            <!-- ▼ ここに追加：仕組み解説を開くボタン -->
             <button id="openGuideBtn" class="btn-guide-open">📖 この回路・部品の仕組みを詳しく見る</button>
+
+            <!-- ▼ ここに追加：段階ヒント＆学習ガイド -->
+            <button id="openHintBtn" class="btn-hint-open">💡 迷ったときのステップ誘導（解答ガイド）</button>
+            <div class="hint-drawer" id="hintDrawer" style="display: none;">
+                <div class="hint-drawer-header">
+                    <span id="hintStepTitle">ステップ 1 / 3</span>
+                    <button id="closeHintBtn" class="btn-hint-close">✕</button>
+                </div>
+                <p id="hintStepText" class="hint-step-text"></p>
+                <div class="hint-drawer-actions">
+                    <button id="nextHintStepBtn" class="btn-hint-next">次のステップを見る ▶</button>
+                </div>
+            </div>
+
 
             <div class="status-card" id="statusCard">
                 <div class="status-icon" id="statusIcon">💡</div>
@@ -71,7 +85,7 @@
                 </div>
             </div>
 
-                        <!-- ▼ ここに追加：MANABI CRAFT ブランド表記 -->
+            <!-- ▼ ここに追加：MANABI CRAFT ブランド表記 -->
             <footer class="brand-footer">
                 <img src="images/favicon.png" alt="MANABI CRAFT" class="brand-mini-logo">
                 <span>Created by <strong>MANABI CRAFT</strong> — 作って、学ぶ。</span>
@@ -115,7 +129,7 @@
         </section>
     </main>
 
-        <!-- ▼ ここに追加：部品・仕組み図鑑モーダル（ポップアップ） -->
+    <!-- ▼ ここに追加：部品・仕組み図鑑モーダル（ポップアップ） -->
     <div class="guide-modal-overlay" id="guideModal" style="display: none;">
         <div class="guide-modal">
             <div class="guide-modal-header">
@@ -139,7 +153,7 @@
                 <button id="modeWarmBtn" class="l-btn">暖色ライト（目に優しい）</button>
                 <button id="modeSosBtn" class="l-btn danger">SOS 点滅サイン</button>
             </div>
-                       <!-- ▼ ここに追加：非常用ライト画面のブランド表記 -->
+            <!-- ▼ ここに追加：非常用ライト画面のブランド表記 -->
             <div class="lantern-brand">
                 <img src="images/favicon.png" alt="MANABI CRAFT" class="brand-mini-logo">
                 <span>MANABI CRAFT 防災ツール</span>
@@ -147,9 +161,10 @@
         </div>
     </section>
 
-    <script src="stage.js"></script>
-    <script src="guide.js"></script>
-    <script src="app.js"></script>
+    <script src="js/stage.js"></script>
+    <script src="js/guide.js"></script>
+    <script src="js/hints.js"></script>
+    <script src="js/app.js"></script>
     <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
