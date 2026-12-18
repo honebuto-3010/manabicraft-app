@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <!-- iPadのセーフエリア（ノッチ・ホームバー）対応とズーム防止 -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
     <!-- アプリ基本情報・防災オフライン利用向け設定 -->
     <title>だれでも簡単！LED灯工作ラボ｜防災×電子工作</title>
     <meta name="description" content="iPadで楽しく学べる防災×電子工作シミュレーター。ハンダ付け不要のLEDライトや救助ブザーの配線を体験できます。">
@@ -33,15 +35,11 @@
             <span class="badge">防災 × 電子工作</span>
             <h1>だれでも簡単！LED灯工作ラボ</h1>
         </div>
-        <nav class="stage-tabs">
-            <button class="tab-btn active" data-stage="1">初級：ボタン電池ライト</button>
-            <button class="tab-btn" data-stage="2">中級：抵抗つきランタン</button>
-            <button class="tab-btn" data-stage="3">上級：スイッチつき防災灯</button>
-            <button class="tab-btn" data-stage="4">応用：2灯ツインLED</button>
-            <button class="tab-btn" data-stage="5">防災：救助ブザー</button>
-            <button class="tab-btn" data-stage="lantern">🔦 iPad非常用ライト</button>
+        <nav class="stage-tabs" id="stageTabs">
+            <!-- ここは app.js が stage.js を読み込んで自動でボタンを作ります -->
         </nav>
     </header>
+
 
     <!-- メイン2画面エリア（iPad横画面最適化） -->
     <main class="workspace" id="craftWorkspace">
@@ -49,7 +47,7 @@
         <section class="guide-panel">
             <div class="step-tag" id="stageSubtitle">STAGE 1 / ハンダ付け不要</div>
             <h2 id="stageTitle">ボタン電池で作る5分ミニライト</h2>
-            
+
             <div class="parts-box">
                 <h3>📦 用意するもの（100均・部品店で揃う）</h3>
                 <ul id="partsList"></ul>
@@ -60,12 +58,24 @@
                 <p id="howtoText"></p>
             </div>
 
+             <!-- ▼ ここに追加：仕組み解説を開くボタン -->
+            <button id="openGuideBtn" class="btn-guide-open">📖 この回路・部品の仕組みを詳しく見る</button>
+
             <div class="status-card" id="statusCard">
                 <div class="status-icon" id="statusIcon">💡</div>
-                <div class="status-message" id="statusMessage">
-                    右のボードの端子（丸い点）を2つ順番にタップして、線でつないでみよう！
+                <div class="status-body">
+                    <div class="status-message" id="statusMessage">
+                        右のボードの端子（丸い点）を2つ順番にタップして、線でつないでみよう！
+                    </div>
+                    <button id="nextStartBtn" class="btn-next-stage" style="display: none">次のステージへ ▶</button>
                 </div>
             </div>
+
+                        <!-- ▼ ここに追加：MANABI CRAFT ブランド表記 -->
+            <footer class="brand-footer">
+                <img src="images/favicon.png" alt="MANABI CRAFT" class="brand-mini-logo">
+                <span>Created by <strong>MANABI CRAFT</strong> — 作って、学ぶ。</span>
+            </footer>
         </section>
 
         <!-- 右ペイン：インタラクティブ配線ボード -->
@@ -81,16 +91,16 @@
                     <!-- 背景グリッド -->
                     <defs>
                         <pattern id="boardGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dce4ec" stroke-width="1"/>
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dce4ec" stroke-width="1" />
                         </pattern>
                         <!-- LED発光グラデーション -->
                         <radialGradient id="ledGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#fff700" stop-opacity="1"/>
-                            <stop offset="45%" stop-color="#ffae00" stop-opacity="0.7"/>
-                            <stop offset="100%" stop-color="#ffae00" stop-opacity="0"/>
+                            <stop offset="0%" stop-color="#fff700" stop-opacity="1" />
+                            <stop offset="45%" stop-color="#ffae00" stop-opacity="0.7" />
+                            <stop offset="100%" stop-color="#ffae00" stop-opacity="0" />
                         </radialGradient>
                     </defs>
-                    <rect width="600" height="420" fill="url(#boardGrid)" rx="12"/>
+                    <rect width="600" height="420" fill="url(#boardGrid)" rx="12" />
 
                     <!-- 部品レイヤー（JSで描画） -->
                     <g id="partsLayer"></g>
@@ -105,6 +115,20 @@
         </section>
     </main>
 
+        <!-- ▼ ここに追加：部品・仕組み図鑑モーダル（ポップアップ） -->
+    <div class="guide-modal-overlay" id="guideModal" style="display: none;">
+        <div class="guide-modal">
+            <div class="guide-modal-header">
+                <h2>📖 電子工作＆防災 仕組み図鑑</h2>
+                <button id="closeGuideBtn" class="btn-modal-close">✕ とじる</button>
+            </div>
+            <div class="guide-modal-body">
+                <aside class="guide-menu" id="guideMenu"></aside>
+                <article class="guide-content" id="guideContent"></article>
+            </div>
+        </div>
+    </div>
+
     <!-- 実用モード：iPad画面ランタン（停電時用） -->
     <section class="lantern-screen" id="lanternScreen" style="display: none;">
         <div class="lantern-controls">
@@ -115,11 +139,18 @@
                 <button id="modeWarmBtn" class="l-btn">暖色ライト（目に優しい）</button>
                 <button id="modeSosBtn" class="l-btn danger">SOS 点滅サイン</button>
             </div>
+                       <!-- ▼ ここに追加：非常用ライト画面のブランド表記 -->
+            <div class="lantern-brand">
+                <img src="images/favicon.png" alt="MANABI CRAFT" class="brand-mini-logo">
+                <span>MANABI CRAFT 防災ツール</span>
+            </div>
         </div>
     </section>
 
+    <script src="stage.js"></script>
+    <script src="guide.js"></script>
     <script src="app.js"></script>
-        <script>
+    <script>
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
                 navigator.serviceWorker.register("./service-worker.js")
@@ -128,4 +159,5 @@
         }
     </script>
 </body>
+
 </html>
