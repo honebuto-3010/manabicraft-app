@@ -1513,51 +1513,51 @@ const STAGES = {
         ],
         howto: "①電池2本を直列(3V)にし、②SW1を通して『コンデンサ1』と『コンデンサ2』の両方に並列充電しよう！③さらにコンデンサの＋側から『SW2 → 抵抗 → LED＋』へつなぎ、すべての－を電池－へ戻そう！（全10本）",
         pins: [
-            { id: "b1_pos",    x: 65,  y: 95,  label: "電池1 ＋", color: "#ef4444" },
-            { id: "b1_neg",    x: 65,  y: 215, label: "電池1 －", color: "#3b82f6" },
-            { id: "b2_pos",    x: 65,  y: 265, label: "電池2 ＋", color: "#ef4444" },
-            { id: "b2_neg",    x: 65,  y: 385, label: "電池2 －", color: "#3b82f6" },
-            { id: "sw1_in",    x: 150, y: 115, label: "SW1 入口", color: "#10b981" },
-            { id: "sw1_out",   x: 230, y: 115, label: "SW1 出口", color: "#10b981" },
-            { id: "cap1_pos",  x: 265, y: 165, label: "コンデンサ1＋", color: "#ef4444" },
+            { id: "b1_pos",    x: 85,  y: 95,  label: "電池1 ＋", color: "#ef4444" },
+            { id: "b1_neg",    x: 85,  y: 215, label: "電池1 －", color: "#3b82f6" },
+            { id: "b2_pos",    x: 85,  y: 265, label: "電池2 ＋", color: "#ef4444" },
+            { id: "b2_neg",    x: 85,  y: 385, label: "電池2 －", color: "#3b82f6" },
+            { id: "sw1_in",    x: 165, y: 115, label: "SW1 入口", color: "#10b981" },
+            { id: "sw1_out",   x: 240, y: 115, label: "SW1 出口", color: "#10b981" },
+            { id: "cap1_pos",  x: 265, y: 170, label: "コンデンサ1＋", color: "#ef4444" },
             { id: "cap1_neg",  x: 265, y: 245, label: "コンデンサ1－", color: "#3b82f6" },
             { id: "cap2_pos",  x: 265, y: 295, label: "コンデンサ2＋", color: "#ef4444" },
             { id: "cap2_neg",  x: 265, y: 375, label: "コンデンサ2－", color: "#3b82f6" },
             { id: "sw2_in",    x: 375, y: 115, label: "SW2 入口", color: "#10b981" },
             { id: "sw2_out",   x: 455, y: 115, label: "SW2 出口", color: "#10b981" },
-            { id: "res_in",    x: 480, y: 160, label: "抵抗 入口", color: "#f59e0b" },
-            { id: "res_out",   x: 480, y: 255, label: "抵抗 出口", color: "#f59e0b" },
-            { id: "led_pos",   x: 540, y: 270, label: "LED ＋", color: "#ef4444" },
-            { id: "led_neg",   x: 540, y: 360, label: "LED －", color: "#3b82f6" }
+            { id: "res_in",    x: 475, y: 185, label: "抵抗 入口", color: "#f59e0b" },
+            { id: "res_out",   x: 475, y: 280, label: "抵抗 出口", color: "#f59e0b" },
+            { id: "led_pos",   x: 530, y: 265, label: "LED ＋", color: "#ef4444" },
+            { id: "led_neg",   x: 530, y: 355, label: "LED －", color: "#3b82f6" }
         ],
         drawParts: (isLit, swOn, sw2On) => `
             <!-- 単3電池1（上） -->
-            <rect x="16" y="110" width="38" height="90" rx="5" fill="#1e293b" stroke="#475569" stroke-width="3"/>
-            <rect x="27" y="102" width="16" height="8" fill="#94a3b8"/>
-            <text x="35" y="158" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">電池1</text>
+            <rect x="14" y="110" width="38" height="90" rx="5" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+            <rect x="25" y="102" width="16" height="8" fill="#94a3b8"/>
+            <text x="33" y="158" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">電池1</text>
 
             <!-- 単3電池2（下） -->
-            <rect x="16" y="280" width="38" height="90" rx="5" fill="#1e293b" stroke="#475569" stroke-width="3"/>
-            <rect x="27" y="272" width="16" height="8" fill="#94a3b8"/>
-            <text x="35" y="328" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">電池2</text>
+            <rect x="14" y="280" width="38" height="90" rx="5" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+            <rect x="25" y="272" width="16" height="8" fill="#94a3b8"/>
+            <text x="33" y="328" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">電池2</text>
 
             <!-- SW1（充電スイッチ） -->
             <g id="interactiveSwitch" style="cursor: pointer;">
-                <rect x="150" y="58" width="80" height="32" rx="8" fill="${swOn ? '#10b981' : '#64748b'}" stroke="#ffffff" stroke-width="2"/>
-                <circle cx="${swOn ? 210 : 170}" cy="74" r="11" fill="#ffffff"/>
-                <text x="190" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">
+                <rect x="162" y="58" width="80" height="32" rx="8" fill="${swOn ? '#10b981' : '#64748b'}" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="${swOn ? 222 : 182}" cy="74" r="11" fill="#ffffff"/>
+                <text x="202" y="47" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">
                     SW1充電：${swOn ? "ON" : "OFF"}
                 </text>
             </g>
 
-            <!-- コンデンサ1（右にずらして文字との重なりを解消） -->
+            <!-- コンデンサ1 -->
             <rect x="308" y="168" width="52" height="68" rx="8" fill="#0f172a" stroke="${swOn ? '#38bdf8' : '#64748b'}" stroke-width="2.5"/>
             <text x="334" y="198" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">タンク1</text>
             <text x="334" y="216" text-anchor="middle" font-size="10" font-weight="bold" fill="${swOn ? '#38bdf8' : '#facc15'}">
                 ${swOn ? "⚡充電" : "🔋OK"}
             </text>
 
-            <!-- コンデンサ2（右にずらして文字との重なりを解消） -->
+            <!-- コンデンサ2 -->
             <rect x="308" y="298" width="52" height="68" rx="8" fill="#0f172a" stroke="${swOn ? '#38bdf8' : '#64748b'}" stroke-width="2.5"/>
             <text x="334" y="328" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff">タンク2</text>
             <text x="334" y="346" text-anchor="middle" font-size="10" font-weight="bold" fill="${swOn ? '#38bdf8' : '#facc15'}">
@@ -1573,17 +1573,17 @@ const STAGES = {
                 </text>
             </g>
 
-            <!-- 抵抗（ピンの間に収まるよう高さを調整して文字との重なりを解消） -->
-            <rect x="469" y="202" width="22" height="34" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
-            <line x1="469" y1="211" x2="491" y2="211" stroke="#b91c1c" stroke-width="3"/>
-            <line x1="469" y1="219" x2="491" y2="219" stroke="#1d4ed8" stroke-width="3"/>
-            <line x1="469" y1="227" x2="491" y2="227" stroke="#b45309" stroke-width="3"/>
+            <!-- 抵抗（SW2出口と重ならない位置に調整） -->
+            <rect x="464" y="226" width="22" height="34" rx="5" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+            <line x1="464" y1="235" x2="486" y2="235" stroke="#b91c1c" stroke-width="3"/>
+            <line x1="464" y1="243" x2="486" y2="243" stroke="#1d4ed8" stroke-width="3"/>
+            <line x1="464" y1="251" x2="486" y2="251" stroke="#b45309" stroke-width="3"/>
 
-            <!-- LED発光＆本体 -->
-            ${isLit ? `<circle cx="568" cy="312" r="62" fill="url(#ledGlow)"/>` : ""}
-            <path d="M 551 329 L 551 299 A 17 17 0 0 1 585 299 L 585 329 Z"
+            <!-- LED発光＆本体（文字と重ならないよう右へ配置） -->
+            ${isLit ? `<circle cx="574" cy="312" r="58" fill="url(#ledGlow)"/>` : ""}
+            <path d="M 558 329 L 558 299 A 16 16 0 0 1 590 299 L 590 329 Z"
                   fill="${isLit ? "#fef08a" : "#ffffff"}" stroke="${isLit ? "#eab308" : "#64748b"}" stroke-width="3"/>
-            <text x="568" y="348" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">LED</text>
+            <text x="574" y="348" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">LED</text>
         `,
 
         checkCircuit: (wires, swOn, sw2On) => {
