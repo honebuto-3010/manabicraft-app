@@ -23,6 +23,10 @@ button {
     touch-action: manipulation;
 }
 
+/* 1. html にヘッダーと同じネイビーを指定（iPad最上部の白抜け防止） */
+html {
+    background-color: #0f294a;
+}
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
     background-color: #f0f4f8;
@@ -38,12 +42,12 @@ body {
 .app-header {
     background-color: #0f294a;
     color: #ffffff;
-    padding: calc(10px + env(safe-area-inset-top)) 20px 10px;
+    padding: calc(16px + env(safe-area-inset-top)) 20px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
 
