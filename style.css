@@ -70,14 +70,24 @@ body {
 .app-header h1 {
     font-size: 18px;
 }
-
+/*横一列カードタブ（増えたらiPadで指スワイプ可能・見た面はそのまま）*/
 .stage-tabs {
     display: flex;
+    align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+    overflow-x: auto;
+    -wewbkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding-bottom: 2px;
+}
+
+.stage-tabs::-webkit-scrollbar {
+    display: none; /*Safari/Chrome用スクロールバー非表示*/
 }
 
 .tab-btn {
+    flex-shrink: 0; /*ステージが増えてもボタンが潰れないように固定*/
     background-color: rgba(255,255,255,0.15);
     color: #ffffff;
     border: 1px solid rgba(255,255,255,0.3);
@@ -93,6 +103,41 @@ body {
 .tab-btn.active {
     background-color: #f97316;
     border-color: #f97316;
+}
+
+/* 非常用ライトボタンだけは右端に固定してすぐ押せるようにする */
+.tab-btn[data-stage="lantern"] {
+    position: sticky;
+    right: 0;
+    background-color: #1e3a5f;
+    box-shadow: -6px 0 10px rgba(15, 41, 74, 0.85);
+}
+.tab-btn[data-stage="lantern"].active {
+    background-color: #f97316;
+}
+
+/* ステータスカード内のレイアウトと「次のステージへ」ボタン */
+.status-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-next-stage {
+    align-self: flex-start;
+    background-color: #f97316;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
+}
+.btn-next-stage:active {
+    transform: scale(0.97);
 }
 
 /* 2画面ワークスペース */
@@ -116,16 +161,7 @@ body {
         flex-direction: column;
         align-items: stretch;
     }
-    .stage-tabs {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
-    }
-    .tab-btn {
-        padding: 9px 6px;
-        font-size: 12px;
-        text-align: center;
-    }
+
     .workspace {
         grid-template-columns: 1fr;
         overflow: visible;
@@ -351,4 +387,214 @@ body {
     background: #ef4444;
     border-color: #ef4444;
     color: #ffffff;
+}
+
+/* 「仕組みを詳しく見る」ボタン */
+.btn-guide-open {
+    width: 100%;
+    background-color: #f0f9ff;
+    color: #0369a1;
+    border: 2px solid #38bdf8;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.15s;
+}
+.btn-guide-open:active {
+    background-color: #e0f2fe;
+    transform: scale(0.98);
+}
+
+/* 仕組み図鑑モーダル（ポップアップ） */
+.guide-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.guide-modal {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 860px;
+    max-height: 88dvh;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.guide-modal-header {
+    background-color: #0f294a;
+    color: #ffffff;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.guide-modal-header h2 {
+    font-size: 18px;
+}
+
+.btn-modal-close {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.guide-modal-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    overflow: hidden;
+}
+
+@media (max-width: 720px) {
+    .guide-modal-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+    .guide-menu {
+        display: flex;
+        overflow-x: auto;
+        border-right: none !important;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 10px !important;
+        gap: 8px;
+    }
+    .guide-menu-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+.guide-menu {
+    background-color: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.guide-menu-btn {
+    text-align: left;
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.guide-menu-btn.active {
+    background-color: #0f294a;
+    color: #ffffff;
+    border-color: #0f294a;
+}
+
+.guide-content {
+    padding: 20px 24px;
+    overflow-y: auto;
+    line-height: 1.7;
+}
+
+.guide-content h3 {
+    font-size: 20px;
+    color: #0f294a;
+    margin-bottom: 8px;
+}
+
+.guide-badge {
+    display: inline-block;
+    background-color: #fef3c7;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+}
+
+.guide-section {
+    background-color: #f8fafc;
+    border-left: 4px solid #38bdf8;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+}
+
+.guide-section h4 {
+    font-size: 15px;
+    color: #0369a1;
+    margin-bottom: 4px;
+}
+
+.guide-bosai-box {
+    background-color: #fff7ed;
+    border: 1px solid #fdba74;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 14px;
+}
+
+.guide-bosai-box h4 {
+    font-size: 15px;
+    color: #c2410c;
+    margin-bottom: 4px;
+}
+
+/* MANABI CRAFT ブランドフッター */
+.brand-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 4px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.brand-footer strong {
+    color: #0f294a;
+    letter-spacing: 0.03em;
+}
+
+.brand-mini-logo {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    object-fit: cover;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* 非常用ライト画面のブランド表記 */
+.lantern-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 12px;
+    opacity: 0.85;
 }
