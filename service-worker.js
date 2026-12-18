@@ -5,9 +5,10 @@ const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
-  "./stage.js",
-  "./guide.js",
-  "./app.js",
+  "./js/stage.js",
+  "./js/guide.js",
+  "./js/hints.js",
+  "./js/app.js",
   "./manifest.json",
   "./images.favicon.png",
   "./images.icon-180.png",
@@ -15,7 +16,6 @@ const ASSETS_TO_CACHE = [
   "./images.icon-180.png"
 
 ];
-
 // インストール時にファイルをキャッシュへ保存
 self.addEventListener("install", (event) => {
   event.waitUntil(
