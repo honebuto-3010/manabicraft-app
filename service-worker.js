@@ -1,4 +1,4 @@
-const CACHE_NAME = "led-craft-lab-v2";
+const CACHE_NAME = "led-craft-lab-v3";
 
 // オフラインでも動かすために保存するファイル一覧
 const ASSETS_TO_CACHE = [
