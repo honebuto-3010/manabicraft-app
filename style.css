@@ -24,16 +24,19 @@ button {
 }
 
 /* 1. html にヘッダーと同じネイビーを指定（iPad最上部の白抜け防止） */
-html,
-body {
+html {
     background-color: #0f294a;
+    height: 100%;
 }
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-    /* ここにあった background-color: #f0f4f8; を削除 */
+    background-color: #f0f4f8; /* 本体と下部のホームバー領域の色 */
     color: #1e293b;
-    height: 100dvh;
+    margin: 0;                 /* デフォルトの余白を消す */
+    padding: 0;
+    height: 100%;              /* 100dvh から変更 */
+    min-height: -webkit-fill-available;
     display: flex;
     flex-direction: column;
     overflow: hidden;
