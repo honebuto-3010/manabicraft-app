@@ -47,7 +47,7 @@ body {
 .app-header {
     background-color: #0f294a;
     color: #ffffff;
-    padding: calc(16px + env(safe-area-inset-top)) 20px 14px;
+    padding: calc(36px + env(safe-area-inset-top)) 20px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
